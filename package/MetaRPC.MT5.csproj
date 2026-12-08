@@ -7,9 +7,19 @@
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <GenerateDocumentationFile>True</GenerateDocumentationFile>
     <DocumentationFile>MetaRPC.MT5.xml</DocumentationFile>
-    <PackageProjectUrl>https://mrpc.pro</PackageProjectUrl>
+    <Authors>MetaRPC</Authors>
+    <Description>.NET gRPC client for the MetaRPC hosted MetaTrader 5 (MT5) API: account data, market data, subscriptions and trading requests. Hosted-service access is required and charged separately.</Description>
+    <PackageTags>metarpc;metatrader;metatrader5;mt5;grpc;api;sdk;csharp;dotnet</PackageTags>
+    <PackageProjectUrl>https://metarpc.github.io/CSharpMT5/</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/MetaRPC/CSharpMT5</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
     <Version></Version>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Google.Api.CommonProtos" Version="2.16.0" />

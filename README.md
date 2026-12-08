@@ -6,16 +6,16 @@
 [![Cloud](https://img.shields.io/badge/VPS-Not_Required-success.svg)](https://mrpc.pro)
 [![Platform](https://img.shields.io/badge/.NET-8.0%20|%209.0%20|%2010.0-purple.svg)](https://dotnet.microsoft.com/)
 
-> **Official C# / .NET SDK for MetaTrader 5 Cloud API via gRPC & REST.**  
-> Connect, stream live ticks, and execute trades on any MT5 broker or prop firm from Linux containers, Windows, or macOS — **without running a Windows VPS or desktop terminal.**
+> **C# / .NET client for the MetaRPC MetaTrader 5 gRPC API.**
+> Read account data, stream prices and send trading requests from your application on Windows, macOS or Linux. MetaRPC runs the remote MT5 terminal on Windows; broker access, account permissions and service availability still apply.
 
 ---
 
 ## ⚡ Why MetaRPC CSharpMT5?
 
-- **Zero Windows VPS**: Stop paying $20–$80/month for buggy Windows servers. Run .NET trading bots in lightweight Linux Docker containers or Kubernetes.
-- **Low-Latency gRPC**: Streaming and order execution over gRPC from our servers in Falkenstein, Germany. Request and execution times depend on your broker, network and operation, so measure them with your own broker.
-- **Universal MT5 Broker & Prop Firm Support**: Connects to 500+ brokers and prop firms including **FTMO, IC Markets, Pepperstone, Exness, FundedNext, Tickmill, XM, FXCM**.
+- **Hosted terminal**: Run your C# / .NET application separately from the managed MT5 terminal. Check the [service pricing](https://mrpc.pro/#pricing) and [terminal-cost calculator](https://mrpc.pro/tools/terminal-cost?lang=en) before connecting.
+- **gRPC transport**: Read data and send requests through the hosted gateway. End-to-end timing depends on the network, broker and operation; measure it with your own demo account.
+- **Broker compatibility**: Verify the exact server name, account type and permitted operations with a disposable demo account. Availability can differ between brokers and their accounts.
 - **Automatic Session Management**: Session GUID (`id`) is generated automatically by the server upon connection and attached to all subsequent requests.
 - **Modern Async/Await**: Strongly-typed async methods with automatic reconnects and stream multiplexing.
 
@@ -51,7 +51,7 @@ dotnet run -- 1                                # Windows PowerShell: $env:MRPC_A
 
 ---
 
-## 🚀 30-Second Quick Start
+## 🚀 Quick Start
 
 ```csharp
 using System;
@@ -105,15 +105,17 @@ class Program
 | **MT5 Production gRPC** | `mt5.mrpc.pro` | `443` | TLS / gRPC | High-throughput trading & streaming |
 | **Interactive API UI (Swagger)** | [https://mt5.mrpc.pro/apiui](https://mt5.mrpc.pro/apiui) | `443` | HTTPS / REST | Interactive REST endpoints & testing |
 | **Portal Dashboard** | [https://mrpc.pro/my](https://mrpc.pro/my) | `443` | HTTPS | Manage terminals, copiers & keys |
-| **Account Registration** | [https://mrpc.pro/signup](https://mrpc.pro/signup) | `443` | HTTPS | Instant free trial registration |
+| **Account Registration** | [https://mrpc.pro/signup](https://mrpc.pro/signup) | `443` | HTTPS | Create an account; hosted usage has separate service charges |
 
 ---
 
-## 🏢 Compatible Brokers & Prop Firms
+## Broker and service requirements
 
-Tested and verified with over 500+ MetaTrader server environments:
-- **Prop Firms**: FTMO, FundedNext, The Funded Trader, E8 Funding, Alpha Capital, SurgeTrader.
-- **Brokers**: IC Markets, Pepperstone, Exness, Tickmill, XM, FXCM, FP Markets, Eightcap, AvaTrade.
+Use the exact MT5 broker server and credentials for the account you intend to test. Confirm read access, symbol availability, trading permissions and market hours before sending orders. A connection to one server does not establish support for every broker or prop-firm account.
+
+This SDK uses gRPC. The REST API and its interactive console are separate interfaces; REST headers and examples are not interchangeable with gRPC method calls and metadata.
+
+MetaRPC provides APIs and software infrastructure. It does not hold or manage customer trading funds or provide investment advice. The open-source SDK licence does not include free hosted terminal usage.
 
 ---
 
