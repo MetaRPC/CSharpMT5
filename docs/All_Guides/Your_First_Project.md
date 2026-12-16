@@ -1,8 +1,6 @@
-# Your First Project in 10 Minutes (C#)
+# Read a MetaTrader 5 account summary in C#
 
-> **Hands-on Quick Start** - Create a working trading project with MetaTrader 5 and CSharpMT5 from scratch.
-
----
+[Try the local example without credentials](https://github.com/MetaRPC/MetaRPC/tree/main/dotnet) or use this guide to read a connected MT5 demo account from a new console project.
 
 ## Step 0: Obtain Your API Key
 
@@ -16,64 +14,73 @@ To connect to MetaRPC endpoints (`mt5.mrpc.pro:443`), obtain your API key:
 
 ---
 
-## Step 1: Create Your Project
+## Step 1 · Create the project
 
-Create a new directory for your trading bot:
+Run these commands from a new directory with the .NET SDK installed.
 
-```bash
-mkdir my_csharpmt5_bot
-cd my_csharpmt5_bot
+```sh
+dotnet new console -o Mt5Summary
+cd Mt5Summary
+dotnet add package MetaRPC.MT5 --version 1.0.2666
 ```
 
-Install the package:
+## Step 2 · Configure the demo account
 
-```bash
-dotnet add package MetaRPC.MT5
-```
+The published `MetaRPC.MT5` package at version `1.0.2666` exposes `MT5Account` in `MetaRPC.CSharpMT5`.
 
----
+Use a separate demo account. This example connects to the hosted service, reads one summary and disconnects. It sends no orders. Hosted terminals may incur charges.
 
-## Step 2: Write Your Trading Code
+Set these variables in the process environment through your IDE or secret manager. Keep secrets out of source control and shell history.
 
-Create your main application file and paste the following snippet:
+| Variable | Value |
+| --- | --- |
+| `MRPC_API_KEY` | Your MetaRPC API key |
+| `MT5_DEMO_LOGIN` | Numeric broker demo account number |
+| `MT5_DEMO_PASSWORD` | Password for that demo account |
+| `MT5_DEMO_SERVER` | Exact broker server name |
+| `MT5_DEMO_SYMBOL` | An available symbol with the broker’s exact suffix, if any |
+
+Replace the contents of `Program.cs` in `Mt5Summary` with this code.
 
 ```csharp
-using mt5_term_api;
+using System;
 using MetaRPC.CSharpMT5;
 
-// user / password / serverName from your MT5 demo account;
-// grpcServer e.g. "https://mt5.mrpc.pro:443"; apiKey your MetaRPC key (or null for env/TRIAL).
-// Session ID generation on Connect and authentication are handled automatically.
-var account = new MT5Account(user, password, grpcServer, apiKey);
-await account.ConnectByServerNameAsync(serverName, baseChartSymbol: "EURUSD", timeoutSeconds: 30);
+static string Required(string name) =>
+    Environment.GetEnvironmentVariable(name) is string s && !string.IsNullOrWhiteSpace(s)
+        ? s : throw new InvalidOperationException($"Missing {name}");
 
-var summary = await account.AccountSummaryAsync();
-Console.WriteLine($"Balance: {summary.AccountBalance}, Equity: {summary.AccountEquity}");
+var key = Required("MRPC_API_KEY");
+var login = ulong.Parse(Required("MT5_DEMO_LOGIN"));
+var password = Required("MT5_DEMO_PASSWORD");
+var server = Required("MT5_DEMO_SERVER");
+var symbol = Required("MT5_DEMO_SYMBOL");
+var account = new MT5Account(login, password, "https://mt5.mrpc.pro:443", key);
 
-await account.DisconnectAsync();
+await account.ConnectByServerNameAsync(server, baseChartSymbol: symbol, timeoutSeconds: 30);
+try
+{
+    var data = await account.AccountSummaryAsync();
+    if (data is null) throw new InvalidOperationException("Missing account summary");
+    Console.WriteLine($"Balance {data.AccountBalance:F2} {data.AccountCurrency}");
+    Console.WriteLine($"Equity {data.AccountEquity:F2} {data.AccountCurrency}");
+    Console.WriteLine($"Free margin {data.AccountMarginFree:F2} {data.AccountCurrency}");
+}
+finally
+{
+    await account.DisconnectAsync();
+}
 ```
 
----
+## Step 3 · Run the program
 
-## Step 3: Run the Program
-
-Run your application:
-
-```bash
+```sh
 dotnet run
 ```
 
-Expected output:
+Expect three lines showing balance, equity and free margin in the account currency. If a variable is missing, the program stops before connecting. For a connection error, check the exact broker server name and symbol. If the result is uncertain, check the terminal status in [your dashboard](https://mrpc.pro/my) before retrying.
 
-```
-Balance: 10000.00, Equity: 10000.00
-```
-
----
-
-## 🚀 Next Steps
-
-Congratulations! You have successfully established a direct gRPC connection to MetaTrader 5. Next:
+## Next steps
 
 - Explore **[gRPC Streaming](./GRPC_STREAM_MANAGEMENT.md)** to listen to live ticks.
 - Check the **[API Reference](../MT5Account/MT5Account.Master.Overview.md)** for the full set of low-level terminal methods (~45, each with async + sync variants).

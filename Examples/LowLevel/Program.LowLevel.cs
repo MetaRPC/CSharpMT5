@@ -150,8 +150,8 @@ namespace MetaRPC.CSharpMT5.Examples.LowLevel
             Console.WriteLine($"        Company:  {summary.AccountCompanyName}");
             Console.WriteLine($"        Name:     {summary.AccountUserName}\n");
 
-            // Get margin information (still using summary object)
-            // Note: Margin properties require separate calls even with AccountSummaryAsync
+            // AccountSummaryData also exposes margin, free margin and margin level.
+            // These separate reads illustrate AccountInfoDoubleAsync and may reflect a later snapshot.
             var margin = await acc.AccountInfoDoubleAsync(AccountInfoDoublePropertyType.AccountMargin);
             var marginFree = await acc.AccountInfoDoubleAsync(AccountInfoDoublePropertyType.AccountMarginFree);
             var marginLevel = await acc.AccountInfoDoubleAsync(AccountInfoDoublePropertyType.AccountMarginLevel);
