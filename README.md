@@ -3,13 +3,13 @@
 [![NuGet](https://img.shields.io/nuget/v/MetaRPC.MT5.svg)](https://www.nuget.org/packages/MetaRPC.MT5)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Docs](https://img.shields.io/badge/docs-CSharpMT5-0083ff.svg)](https://metarpc.github.io/CSharpMT5/)
-[![Cloud](https://img.shields.io/badge/VPS-Not_Required-success.svg)](https://mrpc.pro)
+[![Cloud](https://img.shields.io/badge/VPS-Not_Required-success.svg)](https://mrpc.pro/?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_readme_home&utm_content=csharpmt5_en)
 [![Platform](https://img.shields.io/badge/.NET-8.0%20|%209.0%20|%2010.0-purple.svg)](https://dotnet.microsoft.com/)
 
 > **C# / .NET client for the MetaRPC MetaTrader 5 gRPC API.**
 > Read account data, stream prices and send trading requests from your application on Windows, macOS or Linux. MetaRPC runs the remote MT5 terminal on Windows; broker access, account permissions and service availability still apply.
 
-**Test a connected demo terminal.** [Read the account summary with C# over REST](https://mrpc.pro/sdks/csharp?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=csharpmt5_en&platform=mt5#request). Select **MT5** and use your existing terminal ID and API key on the server. [Compare broker server latency](https://mrpc.pro/broker-ping?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=csharpmt5_en) from Germany and Singapore.
+**Test a connected demo terminal.** [Read the account summary with C# over REST](https://mrpc.pro/sdks/csharp?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=csharpmt5_en&platform=mt5#request). [Preview the C# REST request](https://livecodes.io/?mode=result&config=https://raw.githubusercontent.com/MetaRPC/MetaRPC/0243b5b48ba2d9336d17efe451fc492f5b6d1d2a/request-lab/livecodes.json&htmlAttrs=data-lab%3D%22mt5--csharp%22) without credentials, or run it on your server with your API key and MT5 terminal ID. [Compare broker server latency](https://mrpc.pro/broker-ping?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=csharpmt5_en) from Germany and Singapore.
 
 **Migrating a REST quote reader?** [Compare the MT4 and MT5 paths with C#](https://github.com/MetaRPC/MetaRPC/tree/main/api-clients#compare-rest-paths-in-c). The example reads public OpenAPI documents without credentials. It runs separately from this gRPC SDK.
 
@@ -28,7 +28,7 @@ In VS Code, use the [read-only C# snippet](https://github.com/MetaRPC/MetaRPC/tr
 
 ## ⚡ Why MetaRPC CSharpMT5?
 
-- **Hosted terminal**: Run your C# / .NET application separately from the managed MT5 terminal. Check the [service pricing](https://mrpc.pro/#pricing) and [terminal-cost calculator](https://mrpc.pro/tools/terminal-cost?lang=en) before connecting.
+- **Hosted terminal**: Run your C# / .NET application separately from the managed MT5 terminal. Check the [service pricing](https://mrpc.pro/?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_readme_pricing&utm_content=csharpmt5_en#pricing) and [terminal-cost calculator](https://mrpc.pro/tools/terminal-cost?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_readme_cost&utm_content=csharpmt5_en) before connecting.
 - **gRPC transport**: Read data and send requests through the hosted gateway. End-to-end timing depends on the network, broker and operation; measure it with your own demo account.
 - **Broker compatibility**: Verify the exact server name, account type and permitted operations with a disposable demo account. Availability can differ between brokers and their accounts.
 - **Automatic Session Management**: Session GUID (`id`) is generated automatically by the server upon connection and attached to all subsequent requests.
@@ -106,7 +106,7 @@ class Program
 
 ## 🔑 Getting Your API Key & Free Trial
 
-1. **Sign Up**: Create your free account at [https://mrpc.pro/signup](https://mrpc.pro/signup).
+1. **Sign Up**: Create your free account at [https://mrpc.pro/signup](https://mrpc.pro/signup?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_readme_signup&utm_content=csharpmt5_en).
 2. **Copy API Key**: Open your portal dashboard at [https://mrpc.pro/my](https://mrpc.pro/my) and grab your personal API token.
 3. **Connect**: Pass your key in code or set the `MRPC_API_KEY` environment variable:
    ```bash
@@ -122,7 +122,7 @@ class Program
 | **MT5 Production gRPC** | `mt5.mrpc.pro` | `443` | TLS / gRPC | High-throughput trading & streaming |
 | **Interactive API UI (Swagger)** | [https://mt5.mrpc.pro/apiui](https://mt5.mrpc.pro/apiui) | `443` | HTTPS / REST | Interactive REST endpoints & testing |
 | **Portal Dashboard** | [https://mrpc.pro/my](https://mrpc.pro/my) | `443` | HTTPS | Manage terminals, copiers & keys |
-| **Account Registration** | [https://mrpc.pro/signup](https://mrpc.pro/signup) | `443` | HTTPS | Create an account; hosted usage has separate service charges |
+| **Account Registration** | [https://mrpc.pro/signup](https://mrpc.pro/signup?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_readme_signup&utm_content=csharpmt5_en) | `443` | HTTPS | Create an account; hosted usage has separate service charges |
 
 ---
 
@@ -149,4 +149,4 @@ MetaRPC provides APIs and software infrastructure. It does not hold or manage cu
 ## 📄 License
 
 This SDK is open-sourced under the [MIT License](LICENSE).  
-Cloud infrastructure and API services are operated by [MetaRPC](https://mrpc.pro).
+Cloud infrastructure and API services are operated by [MetaRPC](https://mrpc.pro/?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_readme_home&utm_content=csharpmt5_en).
