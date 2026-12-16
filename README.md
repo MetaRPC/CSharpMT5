@@ -46,6 +46,8 @@ dotnet add package MetaRPC.MT5
 
 ## 🏃 How to Run Examples
 
+**Zero pending orders, two positions.** The [offline migration notebook in 16 languages](https://github.com/MetaRPC/MetaRPC/tree/main/migration) shows how a dashboard can miss both positions when porting an MT4 order table to MT5. Compare the two REST replies before mapping fields into your own model. No terminal or credentials are required.
+
 Clone the repository and run the examples out-of-the-box:
 
 ```bash
