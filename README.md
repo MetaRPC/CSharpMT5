@@ -119,6 +119,8 @@ Expect three lines showing balance, equity and free margin in the account curren
 
 ## 🏃 How to Run Examples
 
+**Reconcile the balance in C#.** A $1,061.40 balance change can include just $11.40 from trades. When reading [`OrderHistoryAsync`](package/Helpers/MT5Account.cs), check each entry for a `HistoryDeal` before counting a fill. Separate deposits and credits, and keep the sign of each charge. [Run the offline C# and SQL checks](https://github.com/MetaRPC/MetaRPC/tree/main/history-sql) · [Filter the chart in 16 languages](https://github.com/MetaRPC/MetaRPC/tree/main/history-sql/charts) · [Export MT5 history](https://mrpc.pro/tutorials/console/history?lang=en&utm_source=github&utm_medium=referral&utm_campaign=mt5_history_chart&utm_content=dotnet_mt5)
+
 **Zero pending orders, two positions.** The [offline migration notebook in 16 languages](https://github.com/MetaRPC/MetaRPC/tree/main/migration) shows how a dashboard can miss both positions when porting an MT4 order table to MT5. Compare the two REST replies before mapping fields into your own model. No terminal or credentials are required.
 
 Start in a different directory from the NuGet project. The cloned examples use the repository source and target .NET 8. Review the demo configuration first. Set `MRPC_API_KEY` privately in your environment. Use the explicit selector below for the information example. Other examples can place orders.
